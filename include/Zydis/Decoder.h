@@ -322,6 +322,21 @@ ZYDIS_EXPORT ZyanStatus ZydisDecoderDecodeOperands(const ZydisDecoder* decoder,
     const ZydisDecoderContext* context, const ZydisDecodedInstruction* instruction,
     ZydisDecodedOperand* operands, ZyanU8 operand_count);
 
+
+/**
+ * Checks whether the decoded instruction contains the specified register.
+ *
+ * @param   instruction   A pointer to the `ZydisDecodedInstruction` struct.
+ * @param   operands      A pointer to the decoded operands.
+ * @param   operand_count The number of decoded operands.
+ * @param   reg           The register to search for.
+ *
+ * @return  `ZYAN_TRUE` if the instruction contains the specified register,
+ *          otherwise `ZYAN_FALSE`.
+ */
+ZYDIS_EXPORT ZyanStatus ZydisDecodedHasRegister(const ZydisDecodedOperand* operands, ZyanU8 operand_count,
+    ZydisRegister reg);
+
 /** @} */
 
 /* ============================================================================================== */

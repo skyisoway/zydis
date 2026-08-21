@@ -5067,6 +5067,33 @@ ZYDIS_EXPORT ZyanStatus ZydisEncoderDecodedInstructionToEncoderRequest(
     return ZYAN_STATUS_SUCCESS;
 }
 
+
+ZYDIS_EXPORT ZyanStatus ZydisEncoderDecodedOperandToEncoderOperand(const ZydisDecodedOperand* x, ZydisEncoderOperand* y)
+{
+    if (!x || !y)
+        return ZYAN_STATUS_INVALID_ARGUMENT;
+    ZYAN_MEMSET(y, 0x0, sizeof(ZydisEncoderOperand));
+
+
+    y->type = x->type;
+
+    y->imm.u = x->imm.value.u;
+    y->imm.s = x->imm.value.s;
+
+    y->mem.base = x->mem.base;
+    y->mem.index = x->mem.index;
+    y->mem.displacement = x->mem.disp.value;
+    y->mem.size = x->size / 8;
+
+    y->reg.value = x->reg.value;
+
+    y->ptr.offset = x->ptr.offset;
+    y->ptr.segment = x->ptr.segment;
+
+    return ZYAN_STATUS_SUCCESS;
+}
+
+
 ZYDIS_EXPORT ZyanStatus ZydisEncoderNopFill(void *buffer, ZyanUSize length)
 {
     if (!buffer)

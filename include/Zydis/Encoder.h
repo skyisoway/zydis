@@ -460,6 +460,25 @@ ZYDIS_EXPORT ZyanStatus ZydisEncoderDecodedInstructionToEncoderRequest(
     const ZydisDecodedInstruction* instruction, const ZydisDecodedOperand* operands,
     ZyanU8 operand_count_visible, ZydisEncoderRequest* request);
 
+
+/**
+ * Converts a decoded operand to an encoder operand that can be used as part of
+ * a `ZydisEncoderRequest`.
+ *
+ * This function performs a simple structure conversion and does minimal sanity
+ * checks on the input. There's no guarantee that the produced encoder operand
+ * will be accepted by `ZydisEncoderEncodeInstruction` if a malformed
+ * `ZydisDecodedOperand` is passed to this function.
+ *
+ * @param   operand   A pointer to the `ZydisDecodedOperand` struct.
+ * @param   result    A pointer to the `ZydisEncoderOperand` struct that receives
+ *                    the converted operand.
+ *
+ * @return  A zyan status code.
+ */
+ZYDIS_EXPORT ZyanStatus ZydisEncoderDecodedOperandToEncoderOperand(
+    const ZydisDecodedOperand* operand, ZydisEncoderOperand* result);
+
 /**
  * Fills provided buffer with `NOP` instructions using longest possible multi-byte instructions.
  *

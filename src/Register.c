@@ -277,6 +277,55 @@ ZydisRegister ZydisRegisterGetLargestEnclosing(ZydisMachineMode mode, ZydisRegis
     }
 }
 
+
+ZYDIS_EXPORT ZydisRegister ZydisRegisterGetSmallestEnclosing(ZydisRegister reg)
+{
+    if (!reg)
+        return ZYDIS_REGISTER_NONE;
+
+    switch (ZydisRegisterGetLargestEnclosing(ZYDIS_MACHINE_MODE_LONG_64, reg))
+    {
+        case ZYDIS_REGISTER_RAX: return ZYDIS_REGISTER_AL;
+        case ZYDIS_REGISTER_RBX: return ZYDIS_REGISTER_BL;
+        case ZYDIS_REGISTER_RCX: return ZYDIS_REGISTER_CL;
+        case ZYDIS_REGISTER_RDX: return ZYDIS_REGISTER_DL;
+        case ZYDIS_REGISTER_RSI: return ZYDIS_REGISTER_SIL;
+        case ZYDIS_REGISTER_RDI: return ZYDIS_REGISTER_DIL;
+        case ZYDIS_REGISTER_RBP: return ZYDIS_REGISTER_BPL;
+        case ZYDIS_REGISTER_RSP: return ZYDIS_REGISTER_SPL;
+
+        case ZYDIS_REGISTER_R8:  return ZYDIS_REGISTER_R8B;
+        case ZYDIS_REGISTER_R9:  return ZYDIS_REGISTER_R9B;
+        case ZYDIS_REGISTER_R10: return ZYDIS_REGISTER_R10B;
+        case ZYDIS_REGISTER_R11: return ZYDIS_REGISTER_R11B;
+        case ZYDIS_REGISTER_R12: return ZYDIS_REGISTER_R12B;
+        case ZYDIS_REGISTER_R13: return ZYDIS_REGISTER_R13B;
+        case ZYDIS_REGISTER_R14: return ZYDIS_REGISTER_R14B;
+        case ZYDIS_REGISTER_R15: return ZYDIS_REGISTER_R15B;
+        case ZYDIS_REGISTER_R16: return ZYDIS_REGISTER_R16B;
+        case ZYDIS_REGISTER_R17: return ZYDIS_REGISTER_R17B;
+        case ZYDIS_REGISTER_R18: return ZYDIS_REGISTER_R18B;
+        case ZYDIS_REGISTER_R19: return ZYDIS_REGISTER_R19B;
+        case ZYDIS_REGISTER_R20: return ZYDIS_REGISTER_R20B;
+        case ZYDIS_REGISTER_R21: return ZYDIS_REGISTER_R21B;
+        case ZYDIS_REGISTER_R22: return ZYDIS_REGISTER_R22B;
+        case ZYDIS_REGISTER_R23: return ZYDIS_REGISTER_R23B;
+        case ZYDIS_REGISTER_R24: return ZYDIS_REGISTER_R24B;
+        case ZYDIS_REGISTER_R25: return ZYDIS_REGISTER_R25B;
+        case ZYDIS_REGISTER_R26: return ZYDIS_REGISTER_R26B;
+        case ZYDIS_REGISTER_R27: return ZYDIS_REGISTER_R27B;
+        case ZYDIS_REGISTER_R28: return ZYDIS_REGISTER_R28B;
+        case ZYDIS_REGISTER_R29: return ZYDIS_REGISTER_R29B;
+        case ZYDIS_REGISTER_R30: return ZYDIS_REGISTER_R30B;
+        case ZYDIS_REGISTER_R31: return ZYDIS_REGISTER_R31B;
+
+        default:
+            return ZYDIS_REGISTER_NONE;
+    }
+}
+
+
+
 const char* ZydisRegisterGetString(ZydisRegister reg)
 {
     if ((ZyanUSize)reg >= ZYAN_ARRAY_LENGTH(STR_REGISTERS))

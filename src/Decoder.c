@@ -5591,4 +5591,37 @@ ZyanStatus ZydisDecoderDecodeOperands(const ZydisDecoder* decoder,
 #endif
 }
 
+ZYDIS_EXPORT ZyanStatus ZydisDecodedHasRegister(const ZydisDecodedOperand* operands, ZyanU8 operand_count,
+    ZydisRegister reg)
+{
+    if (!operands || !operand_count || !reg)
+        return ZYAN_STATUS_INVALID_ARGUMENT;
+
+
+    for (ZyanU8 i = 0; i < operand_count; i++)
+    {
+        switch (operands[i].type)
+        {
+            case ZYDIS_OPERAND_TYPE_REGISTER:
+            {
+                if (operands[i].reg.value == reg)
+                    return ZYAN_STATUS_SUCCESS;
+                break;
+            }
+
+            case ZYDIS_OPERAND_TYPE_MEMORY:
+            {
+                if (operands[i].mem.base == reg)
+                    return ZYAN_STATUS_SUCCESS;
+                 if (operands[i].mem.index == reg)
+                    return ZYAN_STATUS_SUCCESS;
+                  if (operands[i].mem.segment == reg)
+                    return ZYAN_STATUS_SUCCESS;
+                break;
+            }
+        }
+    }
+    return ZYAN_STATUS_FALSE;
+}
+
 /* ============================================================================================== */

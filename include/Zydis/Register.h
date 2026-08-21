@@ -287,6 +287,21 @@ ZYDIS_EXPORT ZydisRegisterWidth ZydisRegisterGetWidth(ZydisMachineMode mode, Zyd
 ZYDIS_EXPORT ZydisRegister ZydisRegisterGetLargestEnclosing(ZydisMachineMode mode,
     ZydisRegister reg);
 
+
+/**
+ * Returns the smallest enclosing register of the given register.
+ *
+ * The returned register is the smallest register of the same register family
+ * and does not necessarily correspond to the exact sub-register specified by
+ * the input. For example, `AH`, `AX`, `EAX`, and `RAX` all return `AL`.
+ *
+ * @param   reg     The register.
+ *
+ * @return  The smallest enclosing register of the given register, or
+ *          `ZYDIS_REGISTER_NONE` if the register is invalid.
+ */
+ZYDIS_EXPORT ZydisRegister ZydisRegisterGetSmallestEnclosing(ZydisRegister reg);
+
 /**
  * Returns the specified register string.
  *
